@@ -1,0 +1,241 @@
+/* The Helm look: paper, blue and clay, set in Fraunces. Colours and font come from brand/final. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("brand/fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --bg: #F4EBDD; --card: #FBF6EE; --ink: #1F3157; --quiet: #6B7691; --line: #E4D8C6; --field: #B8A78C;
+  --accent: #D54E34; --accent-deep: #B5412A; --accent-ink: #FBF6EE; --soft: #EBDFCD; --bad: #A3301C;
+  font: 16px/1.45 "Fraunces", ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+main { max-width: 460px; margin: 0 auto; padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 18px; }
+h1 { font-size: 24px; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+.logo { height: 30px; display: block; }
+.logo.big { height: 44px; margin: 24px 0 4px; }
+h2 { font-size: 12px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--quiet); font-weight: 600; }
+p { margin: 0; }
+.quiet { color: var(--quiet); }
+.small { font-size: 13px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.spread { justify-content: space-between; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+
+header .team { color: var(--quiet); font-size: 13px; }
+
+input, textarea, button { font: inherit; color: inherit; }
+input[type="text"], input[type="email"], textarea {
+  width: 100%; padding: 11px 14px; border: 1px solid var(--field); border-radius: 14px; background: var(--card); outline: none;
+}
+textarea { resize: vertical; min-height: 44px; }
+input:focus, textarea:focus { border-color: var(--accent); }
+label { font-size: 13px; color: var(--quiet); display: flex; flex-direction: column; gap: 4px; }
+
+button { border: 1px solid var(--field); background: var(--card); padding: 9px 18px; border-radius: 999px; cursor: pointer; font-weight: 550; }
+button:hover { border-color: var(--ink); }
+button.primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.plain { border: 0; background: none; padding: 4px 6px; color: var(--quiet); font-weight: 400; text-decoration: underline; }
+button:disabled { opacity: 0.55; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.from { font-size: 12px; color: var(--quiet); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.context { font-size: 13px; color: var(--quiet); white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2px solid var(--line); padding-left: 10px; }
+
+.pending { background: var(--soft); border-radius: 12px; padding: 10px 12px; font-size: 13px; display: flex; gap: 10px; align-items: baseline; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; animation: pulse 1.2s ease-in-out infinite; }
+.dot.off { background: var(--quiet); animation: none; }
+@keyframes pulse { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+
+
+details { border-top: 1px solid var(--line); padding-top: 12px; }
+summary { cursor: pointer; color: var(--quiet); font-size: 13px; }
+details .stack { margin-top: 12px; }
+.check { flex-direction: row; align-items: flex-start; gap: 8px; color: var(--ink); font-size: 14px; }
+.check input { margin-top: 3px; }
+
+#toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 10px; font-size: 13px; max-width: calc(100vw - 32px); }
+#toast.bad { background: #A3301C; color: #FBF6EE; }
+.banner { font-size: 12px; background: var(--soft); color: var(--quiet); border-radius: 8px; padding: 6px 10px; text-align: center; }
+
+/* The chat: header on top, the thread in the middle, the text box at the bottom. */
+main.chat { height: 100dvh; padding: 0; gap: 0; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); position: relative; }
+.menu { border: 0; padding: 0; }
+.menu summary { list-style: none; font-size: 13px; }
+.menu summary::-webkit-details-marker { display: none; }
+.sheet { position: absolute; right: 12px; top: calc(100% + 6px); width: min(320px, calc(100vw - 24px)); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; z-index: 5; box-shadow: 0 8px 24px rgba(31, 49, 87, .12); margin: 0; }
+.thread { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.empty { margin: auto; }
+.msg { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; max-width: 86%; }
+.msg.mine { align-self: flex-end; align-items: flex-end; }
+.bubble { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 9px 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.mine .bubble { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.bubble .context { margin-top: 8px; }
+.who { font-size: 12px; color: var(--quiet); padding: 0 6px; }
+.meta { font-size: 12px; color: var(--quiet); display: flex; gap: 8px; align-items: center; padding: 0 6px; min-height: 0; }
+.meta:empty { display: none; }
+.composer { border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; background: var(--bg); }
+.composer textarea { min-height: 44px; max-height: 160px; resize: none; }
+.nowrap { flex-wrap: nowrap; align-items: flex-end; }
+
+/* Images and files in the chat. */
+.files { display: flex; flex-direction: column; gap: 6px; align-items: inherit; }
+.pic { display: block; max-width: min(260px, 70vw); max-height: 320px; border-radius: 14px; border: 1px solid var(--line); }
+.file { display: inline-block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 7px 12px; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.attach { flex: none; width: 44px; height: 44px; border: 1px solid var(--field); border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 22px; line-height: 1; cursor: pointer; flex-direction: row; color: var(--ink); }
+.attach:hover { border-color: var(--ink); }
+.attach:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 2px; background: var(--soft); border-radius: 999px; padding: 3px 4px 3px 12px; font-size: 13px; max-width: 100%; overflow-wrap: anywhere; }
+.chip .plain { text-decoration: none; padding: 2px 8px; }
+
+/* Pictures, and the Seen and On it marks. */
+.avatar { border-radius: 50%; object-fit: cover; flex: none; vertical-align: middle; display: inline-grid; place-items: center; }
+.avatar.initial { color: #FBF6EE; font-weight: 600; line-height: 1; }
+.who { display: flex; align-items: center; gap: 6px; }
+.marks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.marks { gap: 12px; }
+.mark { display: inline-flex; align-items: center; gap: 4px; color: #1a1a1a; }
+.mark:not(.sent) { gap: 5px; background: var(--card); color: var(--ink); border: 0; border-radius: 999px; padding: 3px 4px 3px 9px; line-height: 1; }
+.mark:not(.sent) .faces .avatar + .avatar { box-shadow: 0 0 0 1.5px var(--card); }
+.faces { display: inline-flex; }
+.faces .avatar + .avatar { margin-left: -6px; box-shadow: 0 0 0 1.5px var(--bg); }
+.icon { display: inline-grid; place-items: center; line-height: 0; }
+.pick { flex-direction: row; cursor: pointer; text-decoration: underline; font-size: 14px; color: var(--ink); }
+
+/* Matching the phone app: Helm's words sit straight on the page, yours in a soft bubble, and one
+   floating bar at the bottom. */
+.bar { border-bottom: 0; padding: 10px 18px; }
+.menu summary { cursor: pointer; line-height: 0; }
+.thread { padding: 12px 18px 16px; gap: 22px; }
+.msg { max-width: 100%; gap: 6px; }
+.msg.mine { max-width: 86%; }
+.msg.mine .bubble { background: rgba(228, 216, 198, .75); color: var(--ink); border: 0; border-radius: 20px; padding: 10px 15px; font-size: 16px; }
+.msg.helm .bubble, .msg:not(.mine) .bubble { background: none; border: 0; padding: 0; border-radius: 0; font-size: 18px; line-height: 1.5; }
+.who { font-size: 13px; font-weight: 600; padding: 0; }
+.meta { padding: 0; }
+.empty { margin: auto; text-align: center; display: grid; gap: 14px; justify-items: center; font-size: 26px; font-weight: 500; color: var(--ink); }
+.composer { margin: 0 10px calc(8px + env(safe-area-inset-bottom)); padding: 14px 14px 10px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 28px; gap: 8px;
+  background: rgba(251, 246, 238, .72); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 6px 24px rgba(31, 49, 87, .12); }
+.composer textarea { border: 0; background: none; padding: 2px 4px; min-height: 28px; font-size: 18px; border-radius: 0; }
+.composer textarea:focus-visible { outline: none; }
+.attach { width: 40px; height: 40px; border: 0; background: none; font-size: 26px; font-weight: 300; }
+.send { width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+.send:hover { background: var(--accent-deep); }
+
+/* The mark you can leave, a thumbs up: a small cream button with the symbol, no outline. Once tapped, the thumb fills in.
+   Keyboard focus still shows the ring from button:focus-visible. */
+.tap { display: inline-flex; align-items: center; gap: 5px; border: 0; background: var(--card); color: var(--ink);
+  padding: 6px 13px; border-radius: 999px; font: inherit; font-size: 14px; line-height: 1; white-space: nowrap; }
+.tap:hover { background: var(--soft); }
+.tap.on, .tap.on:disabled { color: var(--ink); opacity: 1; background: var(--card); }
+.meta { gap: 8px; flex-wrap: wrap; }
+
+/* Each incoming message reads as its own thing. */
+.thread { gap: 30px; }
+.who { font-size: 14px; color: var(--ink); gap: 7px; }
+.who .when { font-weight: 400; font-size: 13px; color: var(--quiet); }
+.tap .icon svg { width: 17px; height: 17px; }
+.tap.on .icon svg, .mark:not(.sent) .icon svg { fill: currentColor; }
+
+/* Room to breathe between the last message and the message box. */
+.thread { padding-bottom: 44px; }
+
+/* The top, as in the phone app: no bar and no logo. The chat fades out softly, and your picture sits
+   on a glass button at the top right. */
+main.chat { position: relative; }
+.bar { position: absolute; top: 0; left: 0; right: 0; z-index: 4; justify-content: flex-end; padding: 10px 16px 34px; pointer-events: none;
+  background: linear-gradient(to bottom, var(--bg) 0%, rgba(244, 235, 221, .9) 45%, rgba(244, 235, 221, 0) 100%); }
+.bar .menu { pointer-events: auto; }
+.menu summary { padding: 4px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .7); background: rgba(251, 246, 238, .72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 4px 16px rgba(31, 49, 87, .12); }
+.sheet { top: 58px; }
+.thread { padding-top: 70px; }
+
+/* A message arriving while you are looking: as in iMessage, it rises a little from below and grows
+   from its own side while it fades in, with a slight spring. Nothing glows. */
+@keyframes arrive {
+  0% { opacity: 0; transform: translateY(14px) scale(.9); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+.msg.arrive { animation: arrive 280ms cubic-bezier(.34, 1.3, .64, 1) both; transform-origin: bottom left; }
+.msg.mine.arrive { transform-origin: bottom right; }
+@media (prefers-reduced-motion: reduce) { .msg.arrive { animation: none; } }
+
+/* On a desktop the chat gets a wider column; phones are narrower than this and stay full width.
+   Your own bubbles stay a comfortable width rather than stretching across. */
+main.chat { max-width: 800px; }
+.msg.mine { max-width: min(86%, 560px); }
+
+/* A member's profile: reached by tapping their picture. */
+.facebtn { padding: 0; border: 0; background: none; line-height: 0; cursor: pointer; border-radius: 50%; }
+.profilebar { padding: 14px 16px 0; }
+.profilebar .back { font-size: 17px; color: var(--ink); }
+.profile { padding: 8px 22px 40px; overflow-y: auto; flex: 1; }
+.profilehead { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 12px 0 26px; }
+.profilehead h1 { font-size: 30px; font-weight: 600; margin: 0; }
+.profile h2 { font-size: 14px; font-weight: 600; color: var(--quiet); margin: 22px 0 6px; }
+.profile p { font-size: 18px; line-height: 1.5; margin: 0; white-space: pre-wrap; }
+
+/* A file dragged over the chat: a dashed outline and a short note, gone once it is dropped or leaves. */
+main.chat[data-drop]::after { content: 'Drop to attach'; position: absolute; inset: 8px; z-index: 10; display: grid; place-items: center; pointer-events: none;
+  border: 2px dashed var(--accent); border-radius: 22px; background: rgba(244, 235, 221, .86); color: var(--ink); font-size: 20px; font-weight: 550; }
+
+/* Markdown in messages: the same type and spacing as the chat; code in a soft box that scrolls on its own. */
+.bubble:has(> .md) { white-space: normal; min-width: 0; max-width: 100%; }
+.md { display: flex; flex-direction: column; gap: 0.6em; min-width: 0; }
+.md > *, .md li > * { margin: 0; }
+.md .mdh { font-size: 1.05em; font-weight: 650; text-transform: none; letter-spacing: 0; color: inherit; margin: 0.3em 0 0; line-height: 1.3; }
+.md h3.mdh { font-size: 1.2em; }
+.md strong { font-weight: 650; }
+.md a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.md code { font: 0.86em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+.md pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow-x: auto; max-width: 100%; white-space: pre; -webkit-overflow-scrolling: touch; }
+.md pre code { background: none; border: 0; padding: 0; font-size: 14px; overflow-wrap: normal; white-space: pre; }
+.md ul, .md ol { padding-left: 1.4em; display: flex; flex-direction: column; gap: 0.25em; }
+.md ul.loose, .md ol.loose { gap: 0.6em; }
+.md li > ul, .md li > ol { margin-top: 0.25em; }
+.md blockquote { border-left: 3px solid var(--field); padding-left: 12px; color: var(--quiet); display: flex; flex-direction: column; gap: 0.6em; }
+.md hr { border: 0; border-top: 1px solid var(--line); width: 100%; }
+.msg { min-width: 0; }
+
+
+/* Messages from Helm and from other members in bubbles too, as in iMessage: on the left, in a soft
+   cream bubble, the same width as your own. Who sent it sits above; the thumbs up sits below. */
+.msg:not(.mine) { max-width: min(86%, 560px); align-self: flex-start; }
+.msg.helm .bubble, .msg:not(.mine) .bubble { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px 15px; font-size: 16px; line-height: 1.45; }
+.msg:not(.mine) .who { padding-left: 4px; }
+.msg:not(.mine) .bubble .md pre { background: var(--bg); }
+
+/* The little tail at the bottom corner of each bubble, as in iMessage: yours at the bottom right,
+   everyone else's at the bottom left. Incoming bubbles have no border, just the lighter fill. The
+   tail is cut from the bubble's own colour, so the two read as one shape with no seam. */
+.msg:not(.mine) .bubble { border: 0; }
+.msg.mine .bubble { background: #E8DDCC; } /* the same beige as before, made solid so the tail joins cleanly */
+.msg .bubble { position: relative; z-index: 0; }
+.msg .bubble::after { content: ''; position: absolute; bottom: 0; width: 26px; height: 20px; z-index: -1; background: inherit; pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M0 0H20C20 9 22 16 26 20C22.5 20.4 19 20.2 16.5 19.3C14.5 19.9 11 20 0 20Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M0 0H20C20 9 22 16 26 20C22.5 20.4 19 20.2 16.5 19.3C14.5 19.9 11 20 0 20Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; }
+.msg.mine .bubble::after { right: -6px; }
+.msg:not(.mine) .bubble::after { left: -6px; transform: scaleX(-1); }
+
+/* The + menu on a phone: a small cream card above the button, no outlines, as in iMessage. */
+.composer { position: relative; }
+.addmenu { position: absolute; left: 4px; bottom: calc(100% + 8px); z-index: 6; min-width: 180px; padding: 6px; display: flex; flex-direction: column;
+  background: var(--card); border-radius: 18px; box-shadow: 0 8px 28px rgba(31, 49, 87, .16); animation: addmenu 160ms ease-out both; transform-origin: bottom left; }
+.addmenu label { display: block; padding: 11px 14px; border-radius: 12px; font-size: 17px; color: var(--ink); cursor: pointer; }
+.addmenu label:hover, .addmenu label:active { background: var(--soft); }
+@keyframes addmenu { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .addmenu { animation: none; } }
+label.attach:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.addwrap .attach { padding: 0; }
